@@ -1,0 +1,225 @@
+@font-face {
+    font-family: 'Lalezar';
+    src: url('../fonts/Lalezar-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'OdorMeanChey';
+    src: url('../fonts/OdorMeanChey-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Righteous';
+    src: url('../fonts/Righteous-Regular.ttf') format('truetype');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Lalezar', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #111111;
+}
+
+.status-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Left: logo */
+.left-side {
+    flex: 1;
+    background-color: #d9d9d9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.left-side .logo {
+    width: 70%;
+    max-width: 460px;
+    height: auto;
+}
+
+/* Right side */
+.right-side {
+    flex: 1;
+    background-color: #111111;
+    color: #f5f1e4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2.5rem 3rem;
+}
+
+.status-wrapper {
+    width: 100%;
+    max-width: 480px;
+}
+
+.status-title {
+    text-align: center;
+    font-size: 2.8rem;
+    letter-spacing: 0.15em;
+}
+
+.divider {
+    width: 100%;
+    height: 2px;
+    background-color: #f5f1e4;
+    margin: 0.5rem 0 1.5rem;
+}
+
+/* Alert */
+.alert {
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.alert.error {
+    background-color: #5a1f1f;
+    color: #ffd3d3;
+}
+
+/* Form email */
+.status-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.status-form .form-group input {
+    width: 100%;
+    border-radius: 999px;
+    border: none;
+    outline: none;
+    padding: 0.9rem 1.3rem;
+    background-color: #d9d9d9;
+    font-size: 0.9rem;
+    color: #111111;
+}
+
+.btn-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.btn-check {
+    border: none;
+    border-radius: 999px;
+    padding: 0.6rem 1.6rem;
+    background-color: #d9d9d9;
+    color: #111111;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* Info boxes */
+.info-boxes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 0.5rem;
+}
+
+.info-item {
+    background-color: #e9ffff;
+    border-radius: 12px;
+    padding: 0.7rem 1.1rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+
+    /* FIX: warna teks value & label agar terbaca */
+    color: #111111;
+}
+
+.info-item .label {
+    font-weight: bold;
+    color: #d7b447;      /* gold aesthetic */
+}
+
+.info-item .value {
+    font-weight: 600;
+    color: #111111;      /* hitam, jelas terbaca */
+}
+
+/* Status message */
+.status-message {
+    margin-top: 1.8rem;
+    text-align: left;
+}
+
+.status-big {
+    font-size: 1.8rem;
+    letter-spacing: 0.12em;
+}
+
+.status-sub {
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+}
+
+/* Status color sets */
+.status-pending {
+    color: #ffd95a;
+}
+
+.status-success {
+    color: #8ef59a;
+}
+
+.status-rejected {
+    color: #ff8b8b;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .status-container {
+        flex-direction: column;
+    }
+
+    .left-side,
+    .right-side {
+        flex: none;
+        width: 100%;
+    }
+
+    .status-title {
+        text-align: center;
+    }
+
+    .btn-wrapper {
+        justify-content: center;
+    }
+}
+
+.verified-btn {
+    display: inline-block;
+    padding: 0.7rem 2rem;
+    background-color: #d9d9d9;
+    color: #111111;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.verified-btn:hover {
+    background-color: #d7b447;
+    color: #111111;
+    transform: translateY(-2px);
+}

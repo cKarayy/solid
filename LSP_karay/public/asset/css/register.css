@@ -1,0 +1,194 @@
+@font-face {
+    font-family: 'Lalezar';
+    src: url('../fonts/Lalezar-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'OdorMeanChey';
+    src: url('../fonts/OdorMeanChey-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Righteous';
+    src: url('../fonts/Righteous-Regular.ttf') format('truetype');
+}
+
+/* ===== Reset & Global ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'BigshotOne', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #111111;
+}
+
+/* ===== Layout utama ===== */
+.signup-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== Left side (logo) ===== */
+.left-side {
+    flex: 1;
+    background-color: #d9d9d9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.left-side .logo {
+    width: 70%;
+    max-width: 460px;
+    height: auto;
+}
+
+/* ===== Right side (form) ===== */
+.right-side {
+    flex: 1;
+    background-color: #111111;
+    color: #f5f1e4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2.5rem 3rem;
+}
+
+.signup-wrapper {
+    width: 100%;
+    max-width: 430px;
+}
+
+/* ===== Header SIGNUP ===== */
+.signup-header {
+    text-align: center;
+    margin-bottom: 0.7rem;
+}
+
+.signup-header h1 {
+    font-size: 2.8rem;
+    letter-spacing: 0.15em;
+}
+
+/* Garis putih horizontal */
+.divider {
+    width: 100%;
+    height: 2px;
+    background-color: #f5f1e4;
+    margin-bottom: 2rem;
+}
+
+/* ===== Form ===== */
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+/* Kotak input abu-abu rounded */
+.form-group {
+    position: relative;
+}
+
+.input-field {
+    width: 100%;
+    border: none;
+    outline: none;
+    background-color: #d9d9d9;
+    border-radius: 999px;
+    padding: 0.9rem 1.3rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: #111111;
+}
+
+.input-field::placeholder {
+    color: #555555;
+    font-size: 0.9rem;
+}
+
+/* ===== Password field + eye icon ===== */
+.password-group {
+    display: flex;
+    align-items: center;
+}
+
+.password-group .input-field {
+    padding-right: 2.8rem; /* ruang untuk icon mata */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 1rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+    color: #555555;
+}
+
+/* ===== Error message ===== */
+.error-list {
+    list-style: none;
+    margin-top: 0.3rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.72rem;
+    color: #ffb3b3;
+}
+
+/* ===== Tombol SIGNUP ===== */
+.btn-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.4rem;
+}
+
+.btn-signup {
+    border: none;
+    border-radius: 999px;
+    padding: 0.9rem 3rem;
+    background-color: #d9d9d9;
+    color: #111111;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.btn-signup:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== Responsif ===== */
+@media (max-width: 900px) {
+    .signup-container {
+        flex-direction: column;
+    }
+
+    .left-side,
+    .right-side {
+        flex: none;
+        width: 100%;
+    }
+
+    .left-side {
+        padding: 1.5rem;
+    }
+
+    .right-side {
+        padding: 2rem 1.5rem;
+    }
+
+    .signup-header h1 {
+        font-size: 2.2rem;
+    }
+}

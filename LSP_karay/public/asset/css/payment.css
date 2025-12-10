@@ -1,0 +1,320 @@
+@font-face {
+    font-family: 'Lalezar';
+    src: url('../fonts/Lalezar-Regular.ttf') format('truetype');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111111;
+    font-family: 'Lalezar', sans-serif;
+    color: #f5f1e4;
+}
+
+.page-wrapper {
+    min-height: 100vh;
+}
+
+/* HEADER */
+.header-box {
+    position: fixed;              /* Tetap di atas, tidak ikut scroll */
+    top: 0;
+    left: 0;
+    width: 100%;                  /* Full width */
+    z-index: 1000;
+
+    background-color: #d9d9d9;
+    padding: 1.8rem 2rem;
+
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    box-sizing: border-box;       /* padding tidak mengubah lebar */
+}
+
+.header-box img {
+    width: 90px;
+}
+
+.header-title {
+    font-size: 2.7rem;
+    letter-spacing: 0.18em;
+    color: #87630f;
+}
+
+
+/* MAIN PAYMENT INFO */
+.payment-info-section {
+    background-color: #111111;
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: 200px;
+}
+
+.info-left {
+    flex: 3;
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: 260px 30px 1fr; /* label - colon - isi */
+    align-items: start;
+    margin-bottom: 0.8rem;
+}
+
+
+.label {
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.colon {
+    text-align: center;
+}
+
+.value {
+    font-size: 1rem;
+}
+
+/* Right: status */
+.info-right {
+    flex: 1;
+    text-align: center;
+}
+
+.status-title {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.status-box {
+    margin: 1rem auto 0;
+    padding: 0.8rem 1.5rem;
+    border-radius: 14px;
+    background-color: #e6e6e6;
+    color: #111;
+    font-weight: bold;
+    width: 130px;
+}
+
+/* Status colors */
+.status-pending {
+    background-color: #ffd95a;
+}
+
+.status-verified {
+    background-color: #8ef59a;
+}
+
+.status-rejected {
+    background-color: #ff8b8b;
+}
+
+/* Divider line */
+.divider {
+    height: 2px;
+    background-color: #f5f1e4;
+    margin: 0 3rem 2rem;
+}
+
+/* FORM SECTION */
+.form-section {
+    padding: 0 3rem 3rem;
+}
+
+.alert {
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+}
+
+.alert.success {
+    background-color: #214f2a;
+    color: #b8ffd0;
+    text-align: center;
+}
+
+.alert.error {
+    background-color: #5a1f1f;
+    color: #ffd3d3;
+}
+
+.payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.payment-form input[type="text"],
+.payment-form input[type="date"],
+.payment-form input[type="file"] {
+    border: none;
+    outline: none;
+    border-radius: 16px;
+    background-color: #e6e6e6;
+    padding: 0.7rem 1rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #111;
+}
+
+.payment-form input[type="text"],
+.payment-form input[type="date"] {
+    flex: 1;
+}
+
+.date-input {
+    min-width: 170px;
+}
+
+.doc-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    margin-right: 1rem;
+}
+
+.file-hint {
+    font-size: 0.8rem;
+    color: #ccc;
+    margin-left: 0.7rem;
+}
+
+.submit-wrapper {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-submit {
+    border: none;
+    border-radius: 999px;
+    padding: 0.9rem 3.5rem;
+    background-color: #d9d9d9;
+    color: #111;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .payment-info-section {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .info-row {
+        grid-template-columns: 1fr;
+        row-gap: 0.2rem;
+    }
+
+    .divider {
+        margin: 1.5rem;
+    }
+
+    .form-section {
+        padding: 0 1.5rem 2rem;
+    }
+
+    .form-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* Countdown timer */
+.deadline-timer {
+    text-align: right;
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+    color: #ffd95a;
+}
+
+.deadline-timer strong {
+    letter-spacing: 0.08em;
+    margin-right: 0.4rem;
+}
+
+/* Pesan setelah deadline habis (awalnya disembunyikan) */
+#deadline-expired-message {
+    display: none;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #ff8b8b;
+    margin-bottom: 1rem;
+}
+
+/* Tombol disabled ketika waktu habis */
+.btn-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* batasi lebar seluruh section hasil submit */
+.submitted-section {
+    margin-top: 2rem;
+    background: #1a1a1a;
+    padding: 1.8rem;
+    border-radius: 12px;
+    max-width: 600px;      /* <<< ukuran kotak dibatasi */
+    margin-left: auto;
+    margin-right: auto;    /* <<< center */
+}
+
+
+.submitted-title {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #cfa726;
+    margin-bottom: 1.5rem;
+}
+
+/* container detail yang kecil dan 2 kolom */
+.submitted-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 kolom */
+    gap: 0.8rem 1.2rem; /* jarak antar box */
+}
+
+/* tiap box detail */
+.submitted-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.8rem;      /* lebih tipis */
+    background: #eaeaea;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.submitted-label {
+    font-weight: bold;
+    color: #444;
+}
+
+.submitted-value {
+    color: #111;
+}

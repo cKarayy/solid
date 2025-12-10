@@ -1,0 +1,207 @@
+@font-face {
+    font-family: 'Lalezar';
+    src: url('../fonts/Lalezar-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Righteous';
+    src: url('../fonts/Righteous-Regular.ttf') format('truetype');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111111;
+    font-family: 'Lalezar', sans-serif;
+    color: #f5f1e4;
+}
+
+.page-wrapper {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* HEADER AREA */
+.header-box {
+    position: fixed;              /* Tetap di atas, tidak ikut scroll */
+    top: 0;
+    left: 0;
+    width: 100%;                  /* Full width */
+    z-index: 1000;
+
+    background-color: #d9d9d9;
+    padding: 1.8rem 2rem;
+
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    box-sizing: border-box;       /* padding tidak mengubah lebar */
+}
+
+.header-box img {
+    width: 90px;
+}
+
+.header-title {
+    font-size: 2.7rem;
+    letter-spacing: 0.18em;
+    color: #87630f;
+}
+
+
+/* SECTION WRAPPER */
+.section {
+    padding: 2rem 3rem;
+    background-color: #111111;
+    padding-top: 180px;
+}
+
+.section1 {
+    padding: 2rem 3rem;
+    background-color: #111111;
+}
+
+/* SECTION TITLE */
+.section-title {
+    text-align: center;
+    font-family: 'Righteous';
+    font-size: 1.6rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    color: white;
+}
+
+/* ROW WITH TWO COLUMNS TITLES */
+.row-title {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 0.8rem;
+}
+
+.row-title span {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+/* INPUT ROW (2 columns full width) */
+.row-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+/* Single row input (full width) */
+.row-full {
+    margin-bottom: 1.2rem;
+}
+
+/* The input itself */
+.status-input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    background-color: #e6e6e6;
+    border: none;
+    font-size: 0.95rem;
+    color: #111;
+}
+
+/* DISABLED INPUT LOOK */
+.status-message-box {
+    background-color: #222;
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.status-message-text {
+    font-size: 1rem;
+    text-align: center;
+    line-height: 1.5rem;
+}
+
+/* STATUS COLORS */
+.status-message-text.pending {
+    color: #ffd95a; /* yellow */
+}
+
+.status-message-text.success {
+    color: #8ef59a; /* green */
+}
+
+.status-message-text.rejected {
+    color: #ff8b8b; /* red */
+}
+
+
+.doc-horizontal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.doc-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.doc-label {
+    font-weight: 600;
+    color: #f5f1e4;
+    letter-spacing: 0.05em;
+}
+
+.view-file-btn {
+    background-color: #d1b23f;
+    color: #111;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    transition: 0.2s;
+}
+
+.view-file-btn:hover {
+    background-color: #f5d76e;
+}
+
+.no-file {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* PAYMENT BUTTON (only visible when approved) */
+.payment-btn-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.3rem;
+}
+
+.payment-btn {
+    display: inline-block;
+    padding: 0.75rem 2.5rem;
+    background-color: #d9d9d9;
+    color: #111111;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.payment-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+}

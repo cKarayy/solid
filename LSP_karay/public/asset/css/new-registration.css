@@ -1,0 +1,224 @@
+/* ====== FONT SETUP (optional, sama seperti halaman lain) ====== */
+@font-face {
+    font-family: 'Lalezar';
+    src: url('../fonts/Lalezar-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Righteous';
+    src: url('../fonts/Righteous-Regular.ttf') format('truetype');
+}
+
+/* ====== RESET ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.header-box {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+
+    background-color: #d9d9d9;
+    display: flex;
+    align-items: center;      /* pakai center, bukan left */
+    justify-content: flex-start;
+    gap: 1.5rem;
+
+    padding: 1.8rem 3rem;
+    box-sizing: border-box;
+}
+
+.header-box .logo {
+    width: 90px;
+}
+
+.header-title {
+    font-size: 2.7rem;
+    letter-spacing: 0.18em;
+    color: #8a6410;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #111111;
+    font-family: 'Lalezar', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #f5f1e4;
+}
+
+/* ====== LAYOUT UMUM ====== */
+
+.content-area {
+    background-color: #111111;
+    padding-top: 140px;
+}
+
+.form-layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 3rem;
+}
+
+/* Title NEW REGISTRATION */
+.form-title {
+    text-align: center;
+    font-size: 2.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #c89a22; /* gold */
+    margin-bottom: 1.8rem;
+}
+
+/* Grid 2 kolom: kiri PERSONAL, kanan PREVIOUS/PROGRAM/MAJOR/DOC */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.2rem;
+}
+
+/* ====== SECTION ====== */
+
+.form-section h2 {
+    font-family: 'Righteous', system-ui, sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.1rem;
+    color: #f5f1e4;
+    text-align: center;
+}
+
+/* ====== FIELD & INPUT ====== */
+
+.field {
+    margin-bottom: 0.9rem;
+}
+
+.field label {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.25rem;
+}
+
+.field input,
+.field textarea,
+.field select {
+    width: 100%;
+    border: none;
+    outline: none;
+    border-radius: 18px;
+    background-color: #e6e6e6;
+    padding: 0.7rem 1.1rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: #111111;
+}
+
+/* untuk textarea */
+.field textarea {
+    resize: vertical;
+}
+
+/* 2 input dalam satu baris (Place, Date of Birth) */
+.field-inline {
+    display: flex;
+    gap: 0.7rem;
+}
+
+.field-inline input {
+    flex: 1;
+}
+
+/* Select (dropdown) */
+.field select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: none; /* biar simple */
+    cursor: pointer;
+}
+
+/* ====== ALERT ====== */
+
+.alert {
+    margin-bottom: 1rem;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+}
+
+.alert.error {
+    background-color: #5a1f1f;
+    color: #ffd3d3;
+}
+
+/* ====== DOCUMENT UPLOAD ====== */
+
+.field input[type="file"] {
+    padding: 0.5rem 1.1rem;
+    background-color: #f2f2f2;
+}
+
+/* ====== SUBMIT BUTTON ====== */
+
+.submit-wrapper {
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-submit {
+    border: none;
+    border-radius: 999px;
+    padding: 0.9rem 4.5rem;
+    background-color: #d9d9d9;
+    color: #111111;
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'Lalezar', system-ui, sans-serif;
+    transition: all 0.2s ease;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* ====== RESPONSIVE ====== */
+
+@media (max-width: 900px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-layout {
+        padding: 1.8rem 1.2rem 2.3rem;
+    }
+
+    .form-title {
+        font-size: 2.1rem;
+        letter-spacing: 0.14em;
+    }
+}
+
+/* Warna placeholder pada select */
+.select-field option[value=""] {
+    color: #888888; /* abu-abu */
+}
+
+/* Ketika belum memilih apa-apa */
+.select-field:invalid {
+    color: #888888; 
+}
+
+/* Setelah dipilih menjadi warna hitam */
+.select-field {
+    color: #111111;
+}
